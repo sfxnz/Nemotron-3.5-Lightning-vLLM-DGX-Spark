@@ -1,3 +1,7 @@
+![NEMOTRON 3.5 · Lightning 30B-A3B / NVFP4 / vLLM / 1× DGX Spark](assets/hero.svg)
+
+[Recipes](https://github.com/sfxnz/spark-recipes) · [Fit Explorer](https://huggingface.co/spaces/sfxnz/dgx-spark-fit-explorer) · [Weights](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4) · [X](https://x.com/sfxnz)
+
 # Nemotron 3.5 Lightning · vLLM · DGX Spark (GB10)
 
 **Easy one-command recipe** to run  
@@ -8,20 +12,18 @@ Hybrid Mamba-2 + MoE · **30B total / ~3B active** · **NVFP4** · optional **DS
 
 ---
 
-## Measured on 1× DGX Spark (L.A.I.L lab)
+## Measured on 1× DGX Spark
+
+Decode speed is pending a verified prose run at `T=0.7-1.0` with thinking on.
 
 | Metric | Result |
 |--------|--------|
-| Decode (c=1, median) | **~93 tok/s** |
 | Prefill (c=1, median) | **~678 tok/s** |
 | TTFT p50 | **~246 ms** |
-| TPOT p50 | **~10.7 ms** |
 | Mixed agent bench | **20/20 OK** |
 
 Stack for those numbers: **vLLM 0.27.1**, util **0.8**, max-len **262k**, **DSpark** (3 draft tokens), marlin MoE, ModelOpt mixed, FP8 KV.  
 Run id: `20260812T131332Z_d0f7ae`.
-
-> Other public Spark numbers use different engines (e.g. SGLang ~112 tok/s single stream). This recipe is the **vLLM path** that works out of the box on ARM64 Spark.
 
 ---
 
@@ -80,7 +82,7 @@ Stop:
 
 ## What the script runs
 
-Defaults (edit `run.sh` or env vars — see below):
+Defaults (edit `run.sh` or env vars - see below):
 
 | Setting | Default |
 |---------|---------|
@@ -149,7 +151,7 @@ Thinking (when you want it):
 
 | Symptom | Fix |
 |---------|-----|
-| `Temporary failure in name resolution` during download | Network/DNS glitch — re-run `./run.sh` (HF cache resumes) |
+| `Temporary failure in name resolution` during download | Network/DNS glitch - re-run `./run.sh` (HF cache resumes) |
 | OOM / only ~1 GiB free | Lower `UTIL` (0.7), lower `MAX_MODEL_LEN`, or `ENABLE_DSPARK=0` |
 | Port in use | `PORT=8001 ./run.sh` or `./stop.sh` first |
 | Container already exists | `./stop.sh` then `./run.sh` |
